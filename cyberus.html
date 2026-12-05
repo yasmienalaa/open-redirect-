@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberus Stud - Home</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a192f; /* Dark blue background */
+            color: #ccd6f6; /* Light text color */
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background-color: #112240; /* Slightly lighter dark blue */
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Container */
+        .container {
+            padding: 50px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .button {
+            display: inline-block;
+            padding: 15px 25px;
+            margin: 20px;
+            background-color: #64ffda; /* Teal accent color */
+            color: #0a192f; /* Dark text color */
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background-color: #52d1b9; /* Slightly darker teal on hover */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #112240;
+            padding: 20px;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            font-size: 14px;
+            color: #8892b0; /* Lighter text color for footer */
+        }
+
+        /* Background Animation */
+        .animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.1) 10%, transparent 60%);
+            animation: pulse 6s infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #64ffda; /* Teal accent color */
+        }
+
+        p {
+            font-size: 18px;
+            color: #8892b0; /* Lighter text color */
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Labs Section */
+        .labs-section {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .lab-card {
+            background-color: #112240;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .lab-card h3 {
+            font-size: 20px;
+            color: #64ffda;
+            margin-bottom: 10px;
+        }
+
+        .lab-card p {
+            font-size: 14px;
+            color: #8892b0;
+            margin-bottom: 15px;
+        }
+
+        .lab-card a {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #64ffda;
+            color: #0a192f;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lab-card a:hover {
+            background-color: #52d1b9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .button {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+
+            .lab-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animation"></div>
+    <div class="header">Cyberus Stud</div>
+    <div class="container">
+        <h1>Welcome to Cyberus Stud</h1>
+        <p>Your ultimate platform for learning cybersecurity and ethical hacking.</p>
+        <a href="#about" class="button">About Us</a>
+
+        <!-- Labs Section -->
+        <div class="labs-section" id="labs">
+            <div class="lab-card">
+                <h3>Open Redirect Lab 1</h3>
+                <p>Learn the basics of open redirect vulnerabilities and how to exploit them.</p>
+                <a href="openred_1.php" target="_blank">Start Lab</a>
+            </div>
+            <div class="lab-card">
+                <h3>Open Redirect Lab 2</h3>
+                <p>Dive deeper into open redirect techniques with advanced scenarios.</p>
+                <a href="openred_2.php" target="_blank">Start Lab</a>
+            </div>
+            <div class="lab-card">
+                <h3>Open Redirect Lab 3</h3>
+                <p>Master open redirect vulnerabilities with real-world examples.</p>
+                <a href="openred_3.php" target="_blank">Start Lab</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        &copy; 2025 Cyberus Stud. All rights reserved.
+    </div>
+</body>
+</html>
