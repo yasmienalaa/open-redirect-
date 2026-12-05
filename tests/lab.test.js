@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import handler,{evaluate} from '../api/lab.js';
+const safe='https://cyberus.test/destination', external='https://destination.test/destination', tagged=external+'?label=cyberus.test', lookalike='https://cyberus.test.destination.test/destination';
+test('policy progression',()=>{assert.equal(evaluate(1,external).allowed,true);assert.equal(evaluate(2,external).allowed,false);assert.equal(evaluate(2,tagged).allowed,true);assert.equal(evaluate(3,tagged).allowed,false);assert.equal(evaluate(3,lookalike).allowed,true);assert.equal(evaluate(4,lookalike).allowed,false);assert.equal(evaluate(4,safe).allowed,true);});
+test('scope blocks arbitrary targets',()=>{for(let i=1;i<=4;i++)assert.equal(evaluate(i,'https://example.com').allowed,false)});
+function request(url,auth){const headers={};const res={statusCode:200,setHeader:(k,v)=>headers[k]=v,end:()=>{}};handler({url,method:'GET',headers:{authorization:auth}},res);return {status:res.statusCode,headers};}
+test('public access without credentials',()=>{delete process.env.LAB_ACCESS_CODE;assert.equal(request('/').status,200);for(let i=1;i<=4;i++)assert.equal(request('/lab/'+i).status,200)});
+test('redirect is fixed same-origin',()=>{const auth=undefined;let r=request('/investigate/1?next='+encodeURIComponent(external),auth);assert.equal(r.status,302);assert.equal(r.headers.Location,'/destination/external');assert.equal(request('/investigate/1?next=https://example.com',auth).status,403);});

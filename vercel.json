@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/","destination":"/api/lab"},{"source":"/lab/:id","destination":"/api/lab"},{"source":"/investigate/:id","destination":"/api/lab"},{"source":"/destination/:kind","destination":"/api/lab"}],"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"Referrer-Policy","value":"no-referrer"}]}]}
